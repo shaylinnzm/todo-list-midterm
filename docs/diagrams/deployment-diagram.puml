@@ -1,0 +1,15 @@
+@startuml
+node "User Workstation (Local Machine)" {
+  node "JVM Runtime (Java 17+)" {
+    artifact "todo-app.jar / compiled classes" {
+      component [CLI & Service Layers]
+      component [In-Memory Storage (Heap Maps)]
+    }
+  }
+  interface "Standard I/O (stdin / stdout UTF-8)" as io
+}
+
+actor "End User (Terminal / Console)" as user
+user -- io
+io -- [CLI & Service Layers]
+@enduml

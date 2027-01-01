@@ -1,0 +1,16 @@
+@startuml
+component [Bootstrap / Main] as main
+component [CLI Layer\n(ConsoleUI, InputReader)] as cli
+component [Service Layer\n(Auth/TodoList/TaskServiceImpl,\nSha256PasswordHasher)] as service
+component [Domain Model\n(Entities, Value Objects, Exceptions)] as domain
+component [Repository Layer\n(InMemoryUser/TodoList/TaskRepository)] as repo
+
+main --> cli : injects services
+main --> service : wires dependencies
+main --> repo : instantiates in-memory repos
+
+cli --> service : uses Service interfaces
+service --> repo : uses Repository interfaces
+service --> domain : validates & orchestrates
+repo --> domain : persists & returns entities
+@enduml
