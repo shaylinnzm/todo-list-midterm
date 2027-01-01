@@ -1,0 +1,118 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "cli" {
+  class ConsoleUI {
+    - authService: AuthService
+    - todoListService: TodoListService
+    - taskService: TaskService
+    - input: InputReader
+    - currentUser: User
+    + start(): void
+  }
+  class InputReader {
+    - scanner: Scanner
+    + readLine(prompt: String): String
+    + readLong(prompt: String): long
+    + readOptionalDate(prompt: String): LocalDate
+  }
+}
+
+package "service" {
+  interface AuthService {
+    + register(rawUsername: String, rawPassword: String): User
+    + login(rawUsername: String, rawPassword: String): User
+  }
+  interface TodoListService {
+    + createList(currentUserId: Long, rawName: String): TodoList
+    + viewLists(currentUserId: Long): List<TodoListSummary>
+    + deleteList(currentUserId: Long, listId: long): void
+  }
+  interface TaskService {
+    + addTask(currentUserId: Long, listId: long, rawTitle: String, priority: Priority, dueDate: LocalDate): TaskDetails
+    + viewTasksOfList(currentUserId: Long, listId: long): List<TaskDetails>
+    + getTask(currentUserId: Long, taskId: long): TaskDetails
+    + editTask(currentUserId: Long, taskId: long, rawNewTitle: String, newPriority: Priority, newDueDate: LocalDate): TaskDetails
+    + changeTaskStatus(currentUserId: Long, taskId: long, newStatus: TaskStatus): TaskDetails
+    + deleteTask(currentUserId: Long, taskId: long): void
+    + viewOverdueTasks(currentUserId: Long): List<OverdueTaskView>
+  }
+  interface PasswordHasher {
+    + hash(rawPassword: String): PasswordHash
+    + verify(rawPassword: String, storedHash: PasswordHash): boolean
+  }
+  class AuthServiceImpl
+  class TodoListServiceImpl
+  class TaskServiceImpl
+  class Sha256PasswordHasher
+}
+
+package "repository" {
+  interface UserRepository
+  interface TodoListRepository
+  interface TaskRepository
+  class InMemoryUserRepository
+  class InMemoryTodoListRepository
+  class InMemoryTaskRepository
+}
+
+package "domain" {
+  class User {
+    - id: long
+    - username: Username
+    - passwordHash: PasswordHash
+  }
+  class TodoList {
+    - id: long
+    - userId: long
+    - name: ListName
+    + isOwnedBy(userId: long): boolean
+  }
+  class Task {
+    - id: long
+    - listId: long
+    - title: TaskTitle
+    - priority: Priority
+    - dueDate: LocalDate
+    - status: TaskStatus
+    + updateDetails(title: TaskTitle, priority: Priority, dueDate: LocalDate): void
+    + changeStatus(newStatus: TaskStatus): void
+    + isOverdue(today: LocalDate): boolean
+  }
+  enum Priority {
+    LOW
+    MEDIUM
+    HIGH
+  }
+  enum TaskStatus {
+    NOT_DONE
+    DONE
+  }
+}
+
+ConsoleUI --> AuthService
+ConsoleUI --> TodoListService
+ConsoleUI --> TaskService
+ConsoleUI --> InputReader
+
+AuthServiceImpl ..|> AuthService
+TodoListServiceImpl ..|> TodoListService
+TaskServiceImpl ..|> TaskService
+Sha256PasswordHasher ..|> PasswordHasher
+
+AuthServiceImpl --> UserRepository
+AuthServiceImpl --> PasswordHasher
+TodoListServiceImpl --> TodoListRepository
+TodoListServiceImpl --> TaskRepository
+TaskServiceImpl --> TodoListRepository
+TaskServiceImpl --> TaskRepository
+
+InMemoryUserRepository ..|> UserRepository
+InMemoryTodoListRepository ..|> TodoListRepository
+InMemoryTaskRepository ..|> TaskRepository
+
+User "1" --> "0..*" TodoList : owns
+TodoList "1" --> "0..*" Task : contains
+Task --> Priority
+Task --> TaskStatus
+@enduml

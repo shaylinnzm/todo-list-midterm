@@ -1,0 +1,26 @@
+@startuml
+start
+:User selects Edit Task and enters taskId;
+if (User authenticated?) then (no)
+  :Throw UnauthorizedException;
+  stop
+endif
+:Fetch Task by taskId and verify list ownership;
+if (Task exists and owned by user?) then (no)
+  :Display "Item not found [مورد یافت نشد]";
+  stop
+endif
+if (Task status == NOT_DONE?) then (no)
+  :Reject: only NOT_DONE tasks are editable;
+  stop
+endif
+:Read newTitle, newPriority, newDueDate (or remove);
+if (All new values valid? (title 1..80, valid priority, dueDate null or >= today)) then (yes)
+  :Update Task entity and save via TaskRepository;
+  :Display success message;
+else (no)
+  :Reject without modifying stored Task;
+  :Display validation error;
+endif
+stop
+@enduml

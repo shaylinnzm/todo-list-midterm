@@ -1,0 +1,42 @@
+@startuml
+object "u1 : User" as u1 {
+  id = 1
+  username = "ali"
+  passwordHash = "[PROTECTED]"
+}
+
+object "list1 : TodoList" as list1 {
+  id = 1
+  userId = 1
+  name = "University"
+}
+
+object "list2 : TodoList" as list2 {
+  id = 2
+  userId = 1
+  name = "Personal"
+}
+
+object "task1 : Task" as task1 {
+  id = 1
+  listId = 1
+  title = "Complete Midterm"
+  priority = HIGH
+  dueDate = 2026-04-10
+  status = NOT_DONE
+}
+
+object "task2 : Task" as task2 {
+  id = 2
+  listId = 1
+  title = "Review SOLID"
+  priority = MEDIUM
+  dueDate = null
+  status = DONE
+}
+
+u1 -- list1 : owns
+u1 -- list2 : owns
+list1 -- task1 : contains
+list1 -- task2 : contains
+@enduml
