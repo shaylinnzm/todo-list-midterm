@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>گزارش میان‌ترم عملی درس اصول طراحی نرم‌افزار</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+    }
+    body {
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+      color: #222;
+      background: #fff;
+      margin: 0;
+      padding: 30px;
+    }
+    .cover {
+      text-align: center;
+      padding: 60px 20px;
+      page-break-after: always;
+      border: 2px solid #2b4c7e;
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+    .cover h1 {
+      font-size: 24pt;
+      color: #1a365d;
+      margin-bottom: 10px;
+    }
+    .cover h2 {
+      font-size: 18pt;
+      color: #2b4c7e;
+      font-weight: normal;
+      margin-bottom: 40px;
+    }
+    .cover .meta {
+      font-size: 13pt;
+      line-height: 2.2;
+      margin-top: 50px;
+    }
+    .cover .repo-link {
+      direction: ltr;
+      display: inline-block;
+      font-family: Consolas, monospace;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    h2.section-title {
+      color: #1a365d;
+      border-bottom: 2px solid #2b4c7e;
+      padding-bottom: 8px;
+      margin-top: 40px;
+      font-size: 16pt;
+      page-break-after: avoid;
+    }
+    h3.sub-title {
+      color: #2b4c7e;
+      margin-top: 25px;
+      font-size: 13pt;
+      page-break-after: avoid;
+    }
+    p, li {
+      font-size: 10.5pt;
+      text-align: justify;
+    }
+    ul, ol {
+      padding-right: 25px;
+    }
+    code, pre {
+      font-family: Consolas, Monaco, monospace;
+      direction: ltr;
+      text-align: left;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 9.5pt;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .code-inline {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9.5pt;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: right;
+    }
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .pass-tag {
+      color: #15803d;
+      font-weight: bold;
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      direction: ltr;
+    }
+    .diagram-container {
+      text-align: center;
+      margin: 25px 0;
+      page-break-inside: avoid;
+    }
+    .diagram-container img {
+      max-width: 95%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      background: #fff;
+    }
+    .diagram-caption {
+      font-size: 10pt;
+      color: #64748b;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    .page-break {
+      page-break-after: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Page -->
+  <div class="cover">
+    <h1>دانشگاه صنعتی امیرکبیر</h1>
+    <h2>دانشکده ریاضی و علوم کامپیوتر</h2>
+    <h3 style="font-size: 16pt; color: #334155; margin-top: 30px;">درس اصول طراحی نرم‌افزار</h3>
+    <h4 style="font-size: 18pt; color: #1e3a8a; margin-top: 15px;">گزارش میان‌ترم عملی فردی: سامانه مدیریت کارهای روزانه (To-Do List)</h4>
+
+    <div class="meta">
+      <p><strong>استاد درس:</strong> سرکار خانم دکتر هانیه فلاح</p>
+      <p><strong>نام :</strong> [شایلین ناظم]</p>
+      <p><strong>شماره دانشجویی:</strong> [۴۰۱۱۳۷۰۲]</p>
+      <p><strong>لینک مخزن گیت‌هاب:</strong><br>
+        <span class="repo-link">https://github.com/shaylinnzm/todo-list-midterm</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <h2 class="section-title">۱. طراحی دامنه (Domain Design)</h2>
+
+  <h3 class="sub-title">۱.۱. داستان‌های دامنه (Domain Stories)</h3>
+  <p>
+    در مدل‌سازی داستان‌های دامنه، مفاهیم زیر به کار گرفته شده‌اند:
+  </p>
+  <ul>
+    <li><strong>نقش‌ها (Actors):</strong> مهمان (Guest)، کاربر (User)، سامانه (System).</li>
+    <li><strong>اشیای کاری (Work Objects):</strong> اطلاعات احراز هویت (Credentials)، حساب کاربری (Account)، نشست (Session)، فهرست کارها (TodoList)، کار (Task)، تاییدیه (Confirmation).</li>
+    <li><strong>فعالیت‌های شماره‌دار:</strong> گام‌های متوالی در مسیر اصلی هر سناریو.</li>
+    <li><strong>مسیرهای جایگزین (Alternative Paths - Alt):</strong> جریان‌های بررسی خطا، اعتبارسنجی نامعتبر و رد درخواست.</li>
+  </ul>
+
+  <h4>بخش اول — حساب کاربری (داستان‌های ۱ تا ۳)</h4>
+  <ul>
+    <li>
+      <strong>داستان ۱ — ثبت‌نام (Register):</strong>
+      <ol>
+        <li>مهمان (Guest) نام کاربری (Username) و پسورد را وارد می‌کند.</li>
+        <li>سامانه فاصله‌های اطراف نام کاربری را حذف (Trim) و یکتا بودن آن را بررسی می‌کند.</li>
+        <li>سامانه طول پسورد را بررسی می‌کند (حداقل ۸ نویسه).</li>
+        <li>سامانه پسورد را به صورت Salted SHA-256 هش می‌کند.</li>
+        <li>سامانه حساب کاربری جدید (Account) را ایجاد و ذخیره می‌کند.</li>
+      </ol>
+      <em>مسیر جایگزین (Alt 1A):</em> در صورت تکراری بودن نام کاربری یا نقض طول پسورد، خطا اعلام شده و حسابی ساخته نمی‌شود.
+    </li>
+    <li>
+      <strong>داستان ۲ — ورود (Login):</strong>
+      <ol>
+        <li>مهمان نام کاربری و رمز عبور را ارسال می‌کند.</li>
+        <li>سامانه حساب کاربری را جست‌وجو و صحت هش پسورد را ارزیابی می‌کند.</li>
+        <li>سامانه نشست کاربر (Session) را آغاز کرده و پیام خوش‌آمدگویی نمایش می‌دهد.</li>
+      </ol>
+      <em>مسیر جایگزین (Alt 2A):</em> در صورت عدم تطابق، پیام خطای مناسب نمایش داده شده و کاربر مهمان می‌ماند.
+    </li>
+    <li>
+      <strong>داستان ۳ — خروج (Logout):</strong>
+      <ol>
+        <li>کاربر درخواست خروج می‌دهد.</li>
+        <li>سامانه Session را پاک کرده و وضعیت را به مهمان تغییر می‌دهد.</li>
+      </ol>
+      <em>مسیر جایگزین (Alt 3A):</em> تلاش برای فراخوانی عملیات داستان‌های ۴ تا ۱۲ بدون لاگین رد شده و ورود مجدد الزام می‌شود.
+    </li>
+  </ul>
+
+  <h4>بخش دوم — مدیریت فهرست‌ها (داستان‌های ۴ تا ۶)</h4>
+  <ul>
+    <li>
+      <strong>داستان ۴ — ایجاد فهرست (Create List):</strong>
+      کاربر نام فهرست را وارد می‌کند. سامانه طول (۱ تا ۴۰ نویسه پس از Trim) و یکتا بودن نام را به ازای این کاربر بررسی کرده و فهرست (TodoList) را ذخیره می‌کند. در صورت تکرار یا طول نامعتبر (Alt 4A)، داده‌ها بدون تغییر می‌مانند.
+    </li>
+    <li>
+      <strong>داستان ۵ — مشاهده فهرست‌ها (View Lists):</strong>
+      سامانه تمام TodoListهای کاربر را واکشی کرده و شناسه، نام و تعداد کارهای انجام‌نشده (حتی صفر برای فهرست خالی) را نمایش می‌دهد. اگر فهرستی نباشد (Alt 5A)، پیام خالی بودن داده می‌شود.
+    </li>
+    <li>
+      <strong>داستان ۶ — حذف فهرست (Delete List):</strong>
+      کاربر شناسه فهرست را می‌دهد. سامانه مالکیت را احراز و بررسی می‌کند که فهرست کاملاً خالی باشد (تعداد کل کارها اعم از DONE و NOT_DONE برابر ۰ باشد). در صورت وجود کار (Alt 6B)، حذف رد شده و دلیل رد نمایش داده می‌شود. اگر فهرست موجود نباشد یا متعلق به دیگری باشد (Alt 6A)، پیام دقیق «مورد یافت نشد» صادر می‌شود.
+    </li>
+  </ul>
+
+  <h4>بخش سوم — مدیریت کارها (داستان‌های ۷ تا ۱۲)</h4>
+  <ul>
+    <li>
+      <strong>داستان ۷ — افزودن کار (Add Task):</strong>
+      کاربر شناسه فهرست، عنوان (۱ تا ۸۰ نویسه)، اولویت (کم، متوسط، زیاد) و مهلت اختیاری (از امروز به بعد) را وارد می‌کند. سامانه مالکیت فهرست را چک کرده و کار را با وضعیت اولیه NOT_DONE ایجاد می‌کند.
+    </li>
+    <li>
+      <strong>داستان ۸ — مشاهده کارهای فهرست (View Tasks):</strong>
+      شناسه، عنوان، اولویت، وضعیت و مهلت کارها (یا عبارت دقیق «بدون مهلت») برای فهرست مورد نظر نمایش داده می‌شود.
+    </li>
+    <li>
+      <strong>داستان ۹ — ویرایش کار (Edit Task):</strong>
+      فقط کارهای NOT_DONE قابل ویرایش هستند. مقادیر جدید به صورت کاملاً Atomic اعتبارسنجی می‌شوند؛ اگر حتی یک مقدار نامعتبر باشد، هیچ تغییری ثبت نمی‌شود. امکان حذف مهلت با وارد کردن علامت «-» فراهم است.
+    </li>
+    <li>
+      <strong>داستان ۱۰ — تغییر وضعیت کار (Change Status):</strong>
+      تغییر بین وضعیت‌های انجام‌شده و انجام‌نشده انجام می‌شود. درخواست ثبت وضعیت فعلی کار رد می‌شود. شمارنده کارهای باقیمانده داستان ۵ بلافاصله به‌روزرسانی می‌شود.
+    </li>
+    <li>
+      <strong>داستان ۱۱ — حذف کار (Delete Task):</strong>
+      حذف برای هر دو وضعیت کار با دریافت تاییدیه صریح از کاربر انجام می‌شود. با انصراف کاربر، کار در فهرست حفظ می‌شود.
+    </li>
+    <li>
+      <strong>داستان ۱۲ — مشاهده کارهای عقب‌افتاده (Overdue Tasks):</strong>
+      کارهای NOT_DONE تمام فهرست‌ها که مهلت آن‌ها قبل از امروز است استخراج شده و به ترتیب مهلت صعودی (قدیمی‌ترین به جدیدترین) و سپس صعودی بر اساس شناسه کار مرتب می‌شوند.
+    </li>
+  </ul>
+
+  <h3 class="sub-title">۱.۲. مدل دامنه (Domain Model)</h3>
+  <ul>
+    <li>
+      <strong>موجودیت‌ها (Entities):</strong>
+      <ul>
+        <li><span class="code-inline">User</span>: شناسه یکتا (<span class="code-inline">id: long</span>)، نام کاربری (<span class="code-inline">username: Username</span>)، هش رمز عبور (<span class="code-inline">passwordHash: PasswordHash</span>).</li>
+        <li><span class="code-inline">TodoList</span>: شناسه (<span class="code-inline">id: long</span>)، شناسه کاربر مالک (<span class="code-inline">userId: long</span>)، نام فهرست (<span class="code-inline">name: ListName</span>)، متد <span class="code-inline">isOwnedBy(long)</span>.</li>
+        <li><span class="code-inline">Task</span>: شناسه (<span class="code-inline">id: long</span>)، شناسه فهرست (<span class="code-inline">listId: long</span>)، عنوان (<span class="code-inline">title: TaskTitle</span>)، اولویت (<span class="code-inline">priority: Priority</span>)، مهلت (<span class="code-inline">dueDate: LocalDate</span>)، وضعیت (<span class="code-inline">status: TaskStatus</span>)، متدهای <span class="code-inline">updateDetails</span>, <span class="code-inline">changeStatus</span>, <span class="code-inline">isOverdue</span>.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>اشیای مقداری (Value Objects):</strong>
+      <span class="code-inline">Username</span>, <span class="code-inline">PasswordHash</span>, <span class="code-inline">ListName</span> (طول ۱ تا ۴۰), <span class="code-inline">TaskTitle</span> (طول ۱ تا ۸۰), <span class="code-inline">Priority</span> (LOW, MEDIUM, HIGH), <span class="code-inline">TaskStatus</span> (NOT_DONE, DONE). همگی Immutable بوده و اعتبارسنجی را در لحظه ایجاد کپسوله می‌کنند.
+    </li>
+    <li>
+      <strong>روابط و تعدد (Multiplicities):</strong>
+      هر کاربر مالک صفر یا چند فهرست است (<span class="code-inline">User 1 --> 0..* TodoList</span>). هر فهرست شامل صفر یا چند کار است (<span class="code-inline">TodoList 1 --> 0..* Task</span>).
+    </li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- Section 2 -->
+  <h2 class="section-title">۲. معماری و تصمیم‌های طراحی (Architecture & SOLID)</h2>
+
+  <h3 class="sub-title">۲.۱. تفکیک لایه‌ها (Layered Architecture)</h3>
+  <p>
+    سیستم بر مبنای معماری لایه‌ای ۴ گانه طراحی شده و اصل جریان وابستگی یک‌طرفه در آن رعایت شده است:
+  </p>
+  <ul>
+    <li><strong>لایه CLI:</strong> کلاس‌های <span class="code-inline">ConsoleUI</span> و <span class="code-inline">InputReader</span> صرفاً ورودی‌های کاربر را از خط فرمان دریافت کرده و متدهای واسط لایه سرویس را صدا می‌زنند. این لایه هیچ وابستگی به لایه مخازن ندارد.</li>
+    <li><strong>لایه Service:</strong> اینترفیس‌های <span class="code-inline">AuthService</span>, <span class="code-inline">TodoListService</span>, <span class="code-inline">TaskService</span> و پیاده‌سازی‌های مربوطه. منطق تجاری و اعتبارسنجی‌ها در این لایه متمرکز است. سرویس‌ها برای واکشی و ثبت داده صرفاً از واسط‌های Repository استفاده می‌کنند.</li>
+    <li><strong>لایه Domain:</strong> موجودیت‌ها، اشیای مقداری و خطاهای دامنه که هسته بیزینس سیستم را تشکیل می‌دهند.</li>
+    <li><strong>لایه Repository:</strong> واسط‌های <span class="code-inline">UserRepository</span>, <span class="code-inline">TodoListRepository</span>, <span class="code-inline">TaskRepository</span> و پیاده‌سازی‌های <span class="code-inline">inmemory</span>. قرارداد متدها با Javadoc مستند شده و تفکیک شفافی میان داده نیافت‌شده (<span class="code-inline">Optional.empty()</span>) و خطای سیستمی (<span class="code-inline">DataAccessException</span>) وجود دارد.</li>
+  </ul>
+
+  <h3 class="sub-title">۲.۲. بررسی اصول پنج‌گانه SOLID</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">اصل SOLID</th>
+        <th>نحوه پیاده‌سازی در معماری پروژه</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Single Responsibility (SRP)</strong></td>
+        <td>تفکیک واضح مسئولیت‌ها: عملیات هشینگ در <span class="code-inline">Sha256PasswordHasher</span>، دریافت ورودی و فرمت‌بندی در <span class="code-inline">InputReader</span> و <span class="code-inline">ConsoleUI</span>، اعتبارسنجی فیلدها در Value Objectها، و منطق بیزینس در سه سرویس مجزا.</td>
+      </tr>
+      <tr>
+        <td><strong>Open/Closed (OCP)</strong></td>
+        <td>سرویس‌ها وابسته به واسط‌های مخازن هستند؛ بنابراین افزودن مکانیزم‌های ذخیره‌سازی دائمی جدید (نظیر دیتابیس رابطه‌ای SQL یا فایل) هیچ تغییری در کدهای لایه سرویس یا CLI ایجاد نمی‌کند.</td>
+      </tr>
+      <tr>
+        <td><strong>Liskov Substitution (LSP)</strong></td>
+        <td>پیاده‌سازی‌های درون‌حافظه‌ای مخازن کاملاً قراردادهای امضاشده در Interfaceهای خود را برآورده می‌کنند و استثنای مغایر یا رفتار غیرمنتظره‌ای تحمیل نمی‌کنند.</td>
+      </tr>
+      <tr>
+        <td><strong>Interface Segregation (ISP)</strong></td>
+        <td>واسط‌های کوچک و متمرکز تعریف شده‌اند؛ کلاینت‌ها هرگز مجبور به وابستگی به متدهایی که استفاده نمی‌کنند نیستند.</td>
+      </tr>
+      <tr>
+        <td><strong>Dependency Inversion (DIP)</strong></td>
+        <td>کلاس‌های سطح بالا (سرویس‌ها) به ماژول‌های سطح پایین وابسته نیستند؛ مخازن، هش‌کننده رمز و شیء <span class="code-inline">Clock</span> از طریق Constructor Injection تزریق شده‌اند. نقطه سیم‌کشی و ترکیب در <span class="code-inline">Main.java</span> (Composition Root) قرار دارد.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- Section 3 -->
+  <h2 class="section-title">۳. نمودارهای UML (مطابق کد نهایی)</h2>
+
+  <h3 class="sub-title">۳.۱. نمودار کلاس (Class Diagram)</h3>
+  <div class="diagram-container">
+    <img src="docs/diagrams/class-diagram.png" alt="Class Diagram">
+    <div class="diagram-caption">شکل ۱: نمودار کلاس معماری نهایی، شامل لایه‌های CLI، Service، Repository و Domain</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h3 class="sub-title">۳.۲. نمودار شیء (Object Diagram)</h3>
+  <div class="diagram-container">
+    <img src="docs/diagrams/object-diagram.png" alt="Object Diagram">
+    <div class="diagram-caption">شکل ۲: نمودار شیء در زمان اجرای سیستم شامل نمونه‌های کاربر، فهرست‌ها و کارها</div>
+  </div>
+
+  <h3 class="sub-title">۳.۳. نمودار فعالیت (Activity Diagram)</h3>
+  <div class="diagram-container">
+    <img src="docs/diagrams/activity-diagram.png" alt="Activity Diagram">
+    <div class="diagram-caption">شکل ۳: نمودار فعالیت برای سناریوی ویرایش کار (داستان ۹) همراه با مسیرهای جایگزین</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h3 class="sub-title">۳.۴. نمودار کامپوننت (Component Diagram)</h3>
+  <div class="diagram-container">
+    <img src="docs/diagrams/component-diagram.png" alt="Component Diagram">
+    <div class="diagram-caption">شکل ۴: نمودار کامپوننت و جهت وابستگی یک‌طرفه لایه‌ها</div>
+  </div>
+
+  <h3 class="sub-title">۳.۵. نمودار استقرار (Deployment Diagram)</h3>
+  <div class="diagram-container">
+    <img src="docs/diagrams/deployment-diagram.png" alt="Deployment Diagram">
+    <div class="diagram-caption">شکل ۵: نمودار استقرار برنامه روی محیط JVM و تعامل کاربر از طریق ترمینال استاندارد</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h3 class="sub-title">۳.۶. نمودار توالی یک سناریو — بخش امتیازی (Sequence Diagram)</h3>
+  <div class="diagram-container">
+    <img src="docs/diagrams/sequence-diagram.png" alt="Sequence Diagram">
+    <div class="diagram-caption">شکل ۶: نمودار توالی سناریوی مشاهده کارهای عقب‌افتاده (داستان ۱۲)</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Section 4 -->
+  <h2 class="section-title">۴. نتایج بررسی و مقایسه رفتار برنامه (قبل و بعد از بازطراحی)</h2>
+  <p>
+    جهت اطمینان از حفظ دقیق رفتار برنامه پس از اعمال معماری لایه‌ای و اصول SOLID، مجموعه تست‌های اعتبارسنجی جامع <span class="code-inline">BehaviorVerificationTest</span> پیاده‌سازی و اجرا گردید. جدول زیر نتیجه ارزیابی هر داستان کاربری را نمایش می‌دهد:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">داستان کاربری</th>
+        <th>رفتار مورد انتظار (قبل و بعد از بازطراحی)</th>
+        <th style="width: 20%; text-align: center;">نتیجه راستی‌آزمایی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>داستان ۱ — ثبت‌نام</strong></td>
+        <td>حذف فاصله‌های اطراف نام کاربری، بررسی طول حداقل ۸ برای رمز عبور، ذخیره امن به صورت هش Salted SHA-256.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۲ — ورود</strong></td>
+        <td>ورود صرفاً با نام و پسورد معتبر؛ عدم ورود موجب باقی ماندن در نقش مهمان می‌شود.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۳ — خروج</strong></td>
+        <td>پاک شدن کامل نشست کاربری؛ رد دسترسی مهمان به عملیات‌های ۴ تا ۱۲.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>محدودیت مشترک داستان‌های ۴ تا ۱۲</strong></td>
+        <td>ایزوله‌سازی دسترسی کاربران؛ نمایش خطای دقیق «مورد یافت نشد» در صورت دسترسی به شناسه ناموجود یا متعلق به دیگری؛ دست‌نخوردن داده‌ها در صورت رد عملیات.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۴ — ایجاد فهرست</strong></td>
+        <td>اعتبارسنجی طول نام بین ۱ تا ۴۰ کاراکتر؛ تضمین یکتا بودن نام فهرست به ازای هر کاربر.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۵ — مشاهده فهرست‌ها</strong></td>
+        <td>نمایش شناسه، نام و شمارش صحیح کارهای NOT_DONE باقیمانده (نمایش ۰ برای فهرست خالی).</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۶ — حذف فهرست</strong></td>
+        <td>فقط فهرست بدون کار قابل حذف است؛ حتی وجود یک کار در وضعیت DONE مانع حذف شده و دلیل خطا نمایش داده می‌شود.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۷ — افزودن کار</strong></td>
+        <td>طول عنوان ۱ تا ۸۰ (عنوان تکراری مجاز)، اولویت معتبر، تاریخ از امروز به بعد، وضعیت اولیه NOT_DONE.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۸ — مشاهده کارهای فهرست</strong></td>
+        <td>نمایش شناسه، عنوان، اولویت، وضعیت و مهلت کارها (یا عبارت دقیق «بدون مهلت»).</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۹ — ویرایش کار</strong></td>
+        <td>فقط کارهای NOT_DONE قابل ویرایش‌اند؛ اعتبارسنجی اتمیک مقادیر؛ امکان حذف مهلت با علامت «-».</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۱۰ — تغییر وضعیت کار</strong></td>
+        <td>رد ثبت وضعیت فعلی؛ به‌روزرسانی آنی شمارنده کارهای باقیمانده داستان ۵.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۱۱ — حذف کار</strong></td>
+        <td>مجاز برای هر دو وضعیت پس از اخذ تاییدیه کاربر؛ لغو و انصراف موجب حفظ کار در فهرست می‌شود.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+      <tr>
+        <td><strong>داستان ۱۲ — کارهای عقب‌افتاده</strong></td>
+        <td>استخراج کارهای NOT_DONE قبل از تاریخ جاری؛ مرتب‌سازی قدیمی‌ترین مهلت به جدیدترین و شناسه صعودی.</td>
+        <td style="text-align: center;"><span class="pass-tag">PASS (حفظ شد)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-title">خروجی اجرای سوئیت تست اعتبارسنجی:</h3>
+  <pre>
+[PASS] US1 Register
+[PASS] US2 &amp; US3 Login/Logout Guard
+[PASS] US4 &amp; US5 Create/View Lists
+[PASS] Shared Ownership Isolation
+[PASS] US7 &amp; US8 Add/View Tasks
+[PASS] US9 Edit Task
+[PASS] US10 Change Status
+[PASS] US6 Delete List Rules
+[PASS] US11 Delete Task
+[PASS] US12 Overdue Tasks Ordering
+
+>>> ALL 12 USER STORIES VERIFIED SUCCESSFULLY! <<<
+  </pre>
+
+</body>
+</html>
