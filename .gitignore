@@ -1,0 +1,23 @@
+﻿# Compiled class files and build output
+*.class
+out/
+bin/
+target/
+build/
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db

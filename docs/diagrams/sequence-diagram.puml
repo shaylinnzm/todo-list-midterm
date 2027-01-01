@@ -1,0 +1,22 @@
+@startuml
+actor User
+participant ConsoleUI
+participant TaskServiceImpl
+participant TodoListRepository
+participant TaskRepository
+
+User -> ConsoleUI : select "View Overdue Tasks"
+ConsoleUI -> TaskServiceImpl : viewOverdueTasks(currentUserId)
+TaskServiceImpl -> TodoListRepository : findAllByUserId(currentUserId)
+TodoListRepository --> TaskServiceImpl : List<TodoList>
+
+loop for each TodoList
+  TaskServiceImpl -> TaskRepository : findAllByListId(list.id)
+  TaskRepository --> TaskServiceImpl : List<Task>
+  TaskServiceImpl -> TaskServiceImpl : filter(task.isOverdue(today))
+end
+
+TaskServiceImpl -> TaskServiceImpl : sort by dueDate asc, taskId asc
+TaskServiceImpl --> ConsoleUI : List<OverdueTaskView>
+ConsoleUI --> User : print overdue tasks or empty message
+@enduml
